@@ -46,3 +46,12 @@ sudo nixos-rebuild switch --flake .#laptop
 passwd
 ```
 でパスワードを変更する.
+## ディレクトリ構成
+
+```
+flake.nix               # ホスト定義（mkHost で laptop / vm を共通化）
+hosts/<host>/           # ホスト固有（ハードウェア, disko）
+modules/nixos/          # NixOS システムモジュール
+home/takashi/           # home-manager（ツール毎に programs/*.nix へ分割）
+assets/wallpaper.jpg    # バイナリのみ assets に残す
+```

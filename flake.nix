@@ -16,6 +16,22 @@
   outputs = { self, nixpkgs, disko, home-manager, ... }:
     let
       system = "x86_64-linux";
+
+      # laptop / vm 共通（common + workstation + home-manager）
+      mkHost = { modules ? [ ] }: nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [
+          ./modules/nixos/common.nix
+          ./modules/nixos/workstation.nix
+
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.takashi = import ./home/takashi;
+          }
+        ] ++ modules;
+      };
     in
     {
       nixosConfigurations.laptop-installer = nixpkgs.lib.nixosSystem {
@@ -23,45 +39,25 @@
         modules = [
           disko.nixosModules.disko
           ./hosts/laptop/disk-config.nix
-          ./modules/common.nix
+          ./modules/nixos/common.nix
           ./hosts/laptop/hardware-configuration.nix
           ./hosts/laptop/installer.nix
         ];
       };
-    
-      nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
-        inherit system;
+
+      nixosConfigurations.laptop = mkHost {
         modules = [
           disko.nixosModules.disko
           ./hosts/laptop/disk-config.nix
-          ./modules/common.nix
-          ./modules/workstation.nix
           ./hosts/laptop/default.nix
           ./hosts/laptop/hardware-configuration.nix
-
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.takashi = import ./home/takashi.nix;
-          }
         ];
       };
 
-      nixosConfigurations.vm = nixpkgs.lib.nixosSystem {
-        inherit system;
+      nixosConfigurations.vm = mkHost {
         modules = [
-          ./modules/common.nix
-          ./modules/workstation.nix
           ./hosts/vm/default.nix
           ./hosts/vm/hardware-configuration.nix
-
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.takashi = import ./home/takashi.nix;
-          }
         ];
       };
     };

@@ -1,3 +1,6 @@
+{ ... }:
+{
+  xdg.configFile."midnight-cat/dircolors".text = ''
 # Midnight Cat LS_COLORS
 
 DIR 38;2;137;180;250
@@ -28,3 +31,5 @@ VIDEO 38;2;196;181;253
 AUDIO 38;2;196;181;253
 
 *.git 38;2;243;139;168
+  '';
+}

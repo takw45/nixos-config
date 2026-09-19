@@ -126,4 +126,15 @@
   };
 
   programs.virt-manager.enable = true;
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc
+      zlib
+      openssl
+      curl
+      icu
+    ];
+  };
 }

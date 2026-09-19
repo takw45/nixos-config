@@ -1,3 +1,7 @@
+{ ... }:
+{
+  # wezterm 本体は modules/nixos/workstation.nix で導入済み
+  xdg.configFile."wezterm/wezterm.lua".text = ''
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
@@ -87,3 +91,5 @@ config.keys = {
 }
 
 return config
+  '';
+}

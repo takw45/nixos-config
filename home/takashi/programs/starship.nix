@@ -1,3 +1,9 @@
+{ ... }:
+{
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+    settings = builtins.fromTOML ''
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = true
@@ -252,3 +258,6 @@ symbol = " "
 
 [zig]
 symbol = " "
+    '';
+  };
+}

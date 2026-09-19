@@ -1,0 +1,28 @@
+{ pkgs, ... }:
+{
+  # zellij / yazi は programs.* 側で導入
+  home.packages = with pkgs; [
+    obsidian
+    neovim
+    ripgrep
+    fd
+    fzf
+    bat
+    eza
+    zoxide
+    lazygit
+    lazydocker
+    lazysql
+    btop
+    jq
+    tree
+    wl-clipboard
+    xclip
+    docker-client
+    docker-compose
+    gitui
+    claude-code
+    delta
+    fastfetch
+  ];
+}

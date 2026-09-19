@@ -39,6 +39,11 @@
   # 例：AMD GPU向けは通常自動。必要になったらここに追加。
   # services.xserver.videoDrivers = [ "amdgpu" ];
 
+  # TPM2でLUKSを自動復号（このマシンのTPMチップに紐付くため、
+  # ディスクだけ抜いて他機に挿しても自動解除できない＝パスフレーズ必須になる）
+  security.tpm2.enable = true;
+  boot.initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "tpm2-device=auto" ];
+
   # ホスト名
   networking.hostName = "jormungandr";
 

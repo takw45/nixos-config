@@ -21,11 +21,16 @@
 sudo nix --extra-experimental-features "nix-command flakes" \
   run github:nix-community/disko/latest#disko -- \
   --mode destroy,format,mount \
-  --flake .#laptop
+  --flake .#laptop-installer
 ```
 途中でディスク暗号化用のパスワード入力が求められるのでパスワードを入力する.
 
 ### OSインストール
+```shell
+sudo nixos-install --flake .#laptop-installer
+```
+
+通常起動後に `laptop` へ切り替える.
 
 ```shell
 sudo nixos-rebuild switch --flake .#laptop

@@ -80,6 +80,7 @@
   systemd.tmpfiles.rules = let
     greeterBg = "/var/lib/cosmic-greeter/.config/cosmic/com.system76.CosmicBackground/v1";
     greeterWallpaper = ../../assets/wallpapers/sunken-tower.png;
+    greeterOutputs = pkgs.writeText "cosmic-outputs.ron" (import ../../home/takashi/programs/cosmic-outputs.nix { inherit lib; });
   in [
     # cosmic-greeter の壁紙
     "d /var/lib/cosmic-greeter/.config 0755 cosmic-greeter cosmic-greeter - -"
@@ -88,6 +89,12 @@
     "d ${greeterBg} 0755 cosmic-greeter cosmic-greeter - -"
     "f+ ${greeterBg}/same-on-all 0644 cosmic-greeter cosmic-greeter - true"
     "f+ ${greeterBg}/all 0644 cosmic-greeter cosmic-greeter - (output: \"all\", source: Path(\"${greeterWallpaper}\"), filter_by_theme: false, rotation_frequency: 300, filter_method: Lanczos, scaling_mode: Zoom, sampling_method: Alphanumeric)"
+
+    # cosmic-greeter のディスプレイ配置 (ユーザーと同じ固定設定。接続する全ディスプレイに壁紙が出るようにする)
+    "d /var/lib/cosmic-greeter/.local 0755 cosmic-greeter cosmic-greeter - -"
+    "d /var/lib/cosmic-greeter/.local/state 0755 cosmic-greeter cosmic-greeter - -"
+    "d /var/lib/cosmic-greeter/.local/state/cosmic-comp 0755 cosmic-greeter cosmic-greeter - -"
+    "C+ /var/lib/cosmic-greeter/.local/state/cosmic-comp/outputs.ron 0644 cosmic-greeter cosmic-greeter - ${greeterOutputs}"
 
     "L+ /var/lib/AccountsService/icons/takashi - - - - ${../../assets/avatar.jpeg}"
     "f+ /var/lib/AccountsService/users/takashi 0600 root root - [User]\\nIcon=/var/lib/AccountsService/icons/takashi\\n"

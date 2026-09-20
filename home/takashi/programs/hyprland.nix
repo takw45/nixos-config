@@ -97,6 +97,9 @@ in
         animation = [ "workspaces, 1, 4, default, slidevert" ];
       };
 
+      # フルスクリーン表示のウィンドウがある間は idle inhibit してロック/スリープを防ぐ
+      windowrule = [ "idle_inhibit fullscreen, match:class .*" ];
+
       bind = [
         "$mod, Return, exec, kitty"
         "$mod, E, exec, thunar"

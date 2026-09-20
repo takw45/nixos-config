@@ -31,8 +31,10 @@
   gtk = {
     enable = true;
     theme = {
-      name = "Adwaita-dark";
-      package = pkgs.gnome-themes-extra;
+      # Caelestia が生成する gtk.css は libadwaita 形式の @define-color を使うので、それを解釈する adw-gtk3 を使う
+      # (Adwaita-dark だと文字色が反映されず、暗い背景に暗い文字になる)
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
     };
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;

@@ -14,9 +14,12 @@
 
     # 独自の nixpkgs(unstable) / quickshell を使うため follows しない
     caelestia-shell.url = "github:caelestia-dots/shell";
+
+    # Claude Desktop (公式 Windows 版を Linux 向けに再パッケージ。aaddrick/claude-desktop-debian)。独自の nixpkgs を使うため follows しない
+    claude-desktop.url = "github:aaddrick/claude-desktop-debian";
   };
 
-  outputs = { self, nixpkgs, disko, home-manager, caelestia-shell, ... }:
+  outputs = { self, nixpkgs, disko, home-manager, caelestia-shell, claude-desktop, ... }:
     let
       system = "x86_64-linux";
 
@@ -26,6 +29,9 @@
         modules = [
           ./modules/nixos/common.nix
           ./modules/nixos/workstation.nix
+
+          # MCP サーバー (npx / uv / docker) を使えるよう FHS 版を導入
+          { environment.systemPackages = [ claude-desktop.packages.${system}.claude-desktop-fhs ]; }
 
           home-manager.nixosModules.home-manager
           {

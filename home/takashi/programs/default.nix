@@ -9,6 +9,7 @@
     ./git.nix
     ./hyprland.nix
     ./kitty.nix
+    ./mpv.nix
     ./starship.nix
     ./thunar.nix
     ./wezterm.nix

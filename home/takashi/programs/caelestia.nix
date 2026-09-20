@@ -1,13 +1,32 @@
-{ config, pkgs, ... }:
+{ config, options, pkgs, ... }:
 {
   programs.caelestia = {
     enable = true;
     cli.enable = true;
     settings.paths.wallpaperDir = "${config.home.homeDirectory}/Pictures/wallpapers";
+    settings.appearance.transparency.enabled = true;
+    # ダッシュボード (メディア) と電源メニューの GIF アニメーションを無効化 (空パスで非表示)
+    settings.paths.mediaGif = "";
+    settings.paths.sessionGif = "";
+    # 電源メニュー中央の GIF 枠が空白として残るので、QML から GIF 要素ごと取り除いて詰める
+    package = options.programs.caelestia.package.default.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        sed -i '/^    AnimatedImage {/,/^    }/d' modules/session/Content.qml
+      '';
+    });
     # Qt に GTK の設定 (icon-theme) を参照させる。未設定だと hicolor しか見えず、
     # ランチャー等のアイコンが欠落テクスチャ (紫/黒の格子) になる
     systemd.environment = [ "QT_QPA_PLATFORMTHEME=gtk3" ];
   };
+
+  # COSMIC セッションでは Caelestia (quickshell) を起動しない。
+  # XDG_CURRENT_DESKTOP は "pop:COSMIC" のようにコロン区切りなので ExecCondition で判定する
+  # (終了コード 1 ならユニットは失敗扱いにならずスキップされる)
+  systemd.user.services.caelestia.Service.ExecCondition = pkgs.writeShellScript "not-cosmic" ''
+    case ":$XDG_CURRENT_DESKTOP:" in
+      *:COSMIC:*) exit 1 ;;
+    esac
+  '';
 
   gtk = {
     enable = true;

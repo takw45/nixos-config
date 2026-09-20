@@ -27,7 +27,10 @@
   };
 
   dconf.enable = true;
-  dconf.settings."org/gnome/desktop/interface".icon-theme = "Papirus-Dark";
+  dconf.settings."org/gnome/desktop/interface" = {
+    icon-theme = "Papirus-Dark";
+    color-scheme = "prefer-dark";
+  };
 
   xdg.userDirs = {
     enable = true;

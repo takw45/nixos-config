@@ -103,6 +103,11 @@
   programs.dconf.enable = true;
   services.dbus.enable = true;
 
+  # ファイルマネージャ (Thunar) 用: 設定保存・ゴミ箱/USB/ネットワークマウント・サムネイル
+  programs.xfconf.enable = true;
+  services.gvfs.enable = true;
+  services.tumbler.enable = true;
+
   xdg.portal.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
@@ -123,7 +128,6 @@
 
     wezterm
 
-    nemo-with-extensions
     papirus-icon-theme
     # fcitx5 (英字キーボード時) のトレイアイコン "input-keyboard-symbolic" は
     # Caelestia が参照する hicolor に無く、欠落テクスチャになるため補う

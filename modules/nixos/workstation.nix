@@ -153,7 +153,8 @@
 
     android-studio
     android-tools
-    vscode
+    # XDG_CURRENT_DESKTOP=Hyprland だと Electron がキーリングを判別できないので gnome-keyring (libsecret) を明示する
+    (vscode.override { commandLineArgs = "--password-store=gnome-libsecret"; })
 
     mangohud
     gamescope

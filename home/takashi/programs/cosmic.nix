@@ -106,6 +106,19 @@ in
     text = outputsRon;
   };
 
+  # ログイン画面 (cosmic-greeter) の壁紙。greeter はここ (cosmic-bg が書く状態ファイル) を読むが、
+  # Hyprland 利用中は更新されないので固定する。出力名は cosmic-outputs.nix のディスプレイに合わせる
+  xdg.stateFile."cosmic/com.system76.CosmicBackground/v1/wallpapers" = let
+    src = ../../../assets/wallpapers/sunken-tower.png;
+  in {
+    force = true;
+    text = ''
+      [
+          ${lib.concatMapStringsSep "\n    " (o: ''("${o}", Path("${src}")),'') [ "eDP-1" "DP-1" "DP-2" "DP-3" ]}
+      ]
+    '';
+  };
+
   # COSMIC では XDG autostart から fcitx5 が起動しないため、グラフィカルセッションに紐づく user service で起動する
   # (Hyprland は exec-once で `fcitx5 --replace` するので、こちらが先に起動していても置き換わる)
   systemd.user.services.fcitx5 = {

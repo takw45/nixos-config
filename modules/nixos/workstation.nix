@@ -14,12 +14,18 @@
   services.desktopManager.cosmic.enable = true;
   services.desktopManager.plasma6.enable = true;
 
+  programs.hyprland.enable = true;
+
+  # Hyprland には Secret Service 提供元が無いので gnome-keyring を使い、
+  # greetd (cosmic-greeter) ログイン時のパスワードで自動解錠する
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
+  security.pam.services.cosmic-greeter.enableGnomeKeyring = true;
+  programs.seahorse.enable = true;
+
   services.displayManager = {
-    cosmic-greeter.enable = false;
-    sddm = {
-      enable = true;
-      theme = "breeze";
-    };
+    cosmic-greeter.enable = true;
+    sddm.enable = false;
   };
 
   environment.cosmic.excludePackages = with pkgs; [
@@ -73,6 +79,13 @@
     initialPassword = "passwd";
   };
 
+  # AccountsService 経由のプロフィール画像 (ログイン画面・設定アプリ用)
+  services.accounts-daemon.enable = true;
+  systemd.tmpfiles.rules = [
+    "L+ /var/lib/AccountsService/icons/takashi - - - - ${../../assets/avatar.jpeg}"
+    "f+ /var/lib/AccountsService/users/takashi 0600 root root - [User]\\nIcon=/var/lib/AccountsService/icons/takashi\\n"
+  ];
+
   programs.dconf.enable = true;
   services.dbus.enable = true;
 
@@ -98,6 +111,13 @@
 
     nemo-with-extensions
     papirus-icon-theme
+    # fcitx5 (英字キーボード時) のトレイアイコン "input-keyboard-symbolic" は
+    # Caelestia が参照する hicolor に無く、欠落テクスチャになるため補う
+    (runCommand "fcitx-tray-icon-fallback" { } ''
+      d=$out/share/icons/hicolor/scalable/devices
+      mkdir -p $d
+      cp ${papirus-icon-theme}/share/icons/Papirus/16x16/symbolic/actions/fcitx-kbd-symbolic.svg $d/input-keyboard-symbolic.svg
+    '')
     fluent-icon-theme
 
     glib

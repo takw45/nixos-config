@@ -11,9 +11,12 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # 独自の nixpkgs(unstable) / quickshell を使うため follows しない
+    caelestia-shell.url = "github:caelestia-dots/shell";
   };
 
-  outputs = { self, nixpkgs, disko, home-manager, ... }:
+  outputs = { self, nixpkgs, disko, home-manager, caelestia-shell, ... }:
     let
       system = "x86_64-linux";
 
@@ -28,6 +31,8 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "backup";
+            home-manager.sharedModules = [ caelestia-shell.homeManagerModules.default ];
             home-manager.users.takashi = import ./home/takashi;
           }
         ] ++ modules;

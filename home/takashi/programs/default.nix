@@ -1,10 +1,13 @@
 { ... }:
 {
   imports = [
+    ./caelestia.nix
     ./cli-tools.nix
     ./dircolors.nix
     ./direnv.nix
     ./git.nix
+    ./hyprland.nix
+    ./kitty.nix
     ./starship.nix
     ./wezterm.nix
     ./yazi.nix

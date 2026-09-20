@@ -13,6 +13,10 @@
   # 壁紙
   home.file."Pictures/wallpaper.jpg".source = ../../assets/wallpaper.jpg;
 
+  # プロフィール画像 (Caelestia / SDDM / KDE などが ~/.face を参照する)
+  home.file.".face".source = ../../assets/avatar.jpeg;
+  home.file.".face.icon".source = ../../assets/avatar.jpeg;
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {

@@ -4,6 +4,9 @@
   home.packages = with pkgs; [
     obsidian
     celluloid
+    kdePackages.gwenview
+    gimp
+    inkscape
     neovim
     ripgrep
     fd

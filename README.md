@@ -53,5 +53,5 @@ flake.nix               # ホスト定義（mkHost で laptop / vm を共通化�
 hosts/<host>/           # ホスト固有（ハードウェア, disko）
 modules/nixos/          # NixOS システムモジュール
 home/takashi/           # home-manager（ツール毎に programs/*.nix へ分割）
-assets/wallpaper.jpg    # バイナリのみ assets に残す
+assets/wallpapers/     # 壁紙 (~/Pictures/wallpapers に展開)
 ```

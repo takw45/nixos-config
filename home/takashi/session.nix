@@ -10,8 +10,9 @@
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
   };
 
-  # 壁紙
-  home.file."Pictures/wallpaper.jpg".source = ../../assets/wallpaper.jpg;
+  # 壁紙 (assets/wallpapers 以下を ~/Pictures/wallpapers に展開。Caelestia がここを参照する)
+  home.file."Pictures/wallpapers".source = ../../assets/wallpapers;
+  home.file."Pictures/wallpapers".recursive = true;
 
   # プロフィール画像 (Caelestia / SDDM / KDE などが ~/.face を参照する)
   home.file.".face".source = ../../assets/avatar.jpeg;

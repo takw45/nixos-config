@@ -81,7 +81,18 @@
 
   # AccountsService 経由のプロフィール画像 (ログイン画面・設定アプリ用)
   services.accounts-daemon.enable = true;
-  systemd.tmpfiles.rules = [
+  systemd.tmpfiles.rules = let
+    greeterBg = "/var/lib/cosmic-greeter/.config/cosmic/com.system76.CosmicBackground/v1";
+    greeterWallpaper = ../../assets/wallpapers/sunken-tower.png;
+  in [
+    # cosmic-greeter の壁紙
+    "d /var/lib/cosmic-greeter/.config 0755 cosmic-greeter cosmic-greeter - -"
+    "d /var/lib/cosmic-greeter/.config/cosmic 0755 cosmic-greeter cosmic-greeter - -"
+    "d /var/lib/cosmic-greeter/.config/cosmic/com.system76.CosmicBackground 0755 cosmic-greeter cosmic-greeter - -"
+    "d ${greeterBg} 0755 cosmic-greeter cosmic-greeter - -"
+    "f+ ${greeterBg}/same-on-all 0644 cosmic-greeter cosmic-greeter - true"
+    "f+ ${greeterBg}/all 0644 cosmic-greeter cosmic-greeter - (output: \"all\", source: Path(\"${greeterWallpaper}\"), filter_by_theme: false, rotation_frequency: 300, filter_method: Lanczos, scaling_mode: Zoom, sampling_method: Alphanumeric)"
+
     "L+ /var/lib/AccountsService/icons/takashi - - - - ${../../assets/avatar.jpeg}"
     "f+ /var/lib/AccountsService/users/takashi 0600 root root - [User]\\nIcon=/var/lib/AccountsService/icons/takashi\\n"
   ];

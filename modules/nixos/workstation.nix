@@ -12,7 +12,6 @@
   };
 
   services.desktopManager.cosmic.enable = true;
-  services.desktopManager.plasma6.enable = true;
 
   programs.hyprland.enable = true;
 
@@ -23,10 +22,7 @@
   security.pam.services.cosmic-greeter.enableGnomeKeyring = true;
   programs.seahorse.enable = true;
 
-  services.displayManager = {
-    cosmic-greeter.enable = true;
-    sddm.enable = false;
-  };
+  services.displayManager.cosmic-greeter.enable = true;
 
   environment.cosmic.excludePackages = with pkgs; [
     cosmic-edit

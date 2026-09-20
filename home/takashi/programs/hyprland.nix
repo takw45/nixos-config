@@ -99,6 +99,7 @@ in
 
       bind = [
         "$mod, Return, exec, kitty"
+        "$mod, E, exec, thunar"
         "$mod, A, global, caelestia:launcher"
         "$mod, Q, killactive"
         "$mod SHIFT, E, exit"

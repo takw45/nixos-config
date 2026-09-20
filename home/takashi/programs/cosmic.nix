@@ -8,6 +8,7 @@ let
     {
     ${bind "Super" "Return" "System(Terminal)"}
     ${bind "Super" "t" "System(Terminal)"}
+    ${bind "Super" "e" "System(FileBrowser)"}
     ${bind "Super" "l" "System(LockScreen)"}
     ${bind "Super" "Escape" "Disable"}
     ${bind "Super" "h" "Disable"}
@@ -84,10 +85,11 @@ in
     # ドックと画面端の間に隙間を空ける
     "${cfg "com.system76.CosmicPanel.Dock"}/anchor_gap".text = "true";
 
-    # 標準ターミナルを kitty に (Super+T / Super+Enter が参照する)
+    # 標準ターミナルを kitty、ファイルマネージャを thunar に (Super+T / Super+Enter / Super+E が参照する)
     "${cfg "com.system76.CosmicSettings.Shortcuts"}/system_actions".text = ''
       {
           Terminal: "kitty",
+          FileBrowser: "thunar",
       }
     '';
     # ワークスペース 1〜9 の Super+N / Super+Shift+N は COSMIC 既定で Hyprland と同じ

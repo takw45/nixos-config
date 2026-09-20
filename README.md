@@ -5,7 +5,7 @@
 1. GitリポジトリのClone
 1. ハードディスクのパーティション分割
 1. OSインストール
-1. パスワード変更
+1. 初回設定 (パスワード変更・TPM2有効化)
 
 ### 起動ディスクの作成
 1. https://nixos.org/download/ からGraphical ISOイメージをダウンロード
@@ -40,12 +40,18 @@ sudo nixos-rebuild switch --flake .#laptop
 
 インストールが完了したら`reboot`する
 
-### パスワード変更
-再起動後, 初期パスワードでログイン
+### 初回設定
+再起動後, 初期パスワード(`passwd`)でログインし, リポジトリ直下で次を実行する.
 ```shell
-passwd
+./scripts/first-boot.sh
 ```
-でパスワードを変更する.
+以下が順に実行される.
+
+1. ログインユーザーのパスワード変更 (`passwd`)
+1. TPM2によるLUKS自動復号の登録 (`systemd-cryptenroll`, PCR7). ディスク暗号化用のパスフレーズ入力が求められる.
+
+TPM2が使えない場合はBIOS/UEFIでTPM(fTPM/PTT)を有効にしてから再実行する. 完了後に`reboot`し, パスフレーズ無しで起動できることを確認する.
+
 ## ディレクトリ構成
 
 ```

@@ -28,5 +28,6 @@
     claude-code
     delta
     fastfetch
+    cmatrix
   ];
 }

@@ -2,6 +2,7 @@
 {
   imports = [
     ./caelestia.nix
+    ./cosmic.nix
     ./cli-tools.nix
     ./dircolors.nix
     ./direnv.nix

@@ -131,6 +131,23 @@
     '')
     fluent-icon-theme
 
+    # COSMIC ドックにピン留めするアプリの既定値 (cosmic-applets 同梱の favorites を上書きする)
+    (lib.hiPrio (runCommand "cosmic-dock-favorites" { } ''
+      d=$out/share/cosmic/com.system76.CosmicAppList/v1
+      mkdir -p $d
+      cat > $d/favorites <<'EOF'
+      [
+          "vivaldi-stable",
+          "com.system76.CosmicFiles",
+          "code",
+          "kitty",
+          "com.anthropic.Claude",
+          "steam",
+          "com.system76.CosmicSettings",
+      ]
+      EOF
+    ''))
+
     glib
     gsettings-desktop-schemas
 

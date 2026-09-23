@@ -5,8 +5,9 @@
     cli.enable = true;
     settings.paths.wallpaperDir = "${config.home.homeDirectory}/Pictures/wallpapers";
     settings.appearance.transparency.enabled = true;
+    # 正規表現として扱われるのは ^...$ の形のエントリだけ (それ以外は id の完全一致)
     # Hyprland (Caelestia) のランチャーには COSMIC のアプリを出さない (COSMIC セッションでは Caelestia が起動しないので影響しない)
-    settings.launcher.hiddenApps = [ "^com\\.system76\\.Cosmic" ];
+    settings.launcher.hiddenApps = [ "^com\\.system76\\.Cosmic.*$" ];
     # ダッシュボード (メディア) と電源メニューの GIF アニメーションを無効化 (空パスで非表示)
     settings.paths.mediaGif = "";
     settings.paths.sessionGif = "";

@@ -29,5 +29,9 @@
     delta
     fastfetch
     cmatrix
+    zip
+    unzip
+    p7zip
+    unrar
   ];
 }

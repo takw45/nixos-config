@@ -55,9 +55,9 @@
 
     # zshrc末尾にそのまま入れる（最小・安全）
     initContent = ''
-      # Caelestia の配色を新規ターミナルにも適用する
+      # Caelestia の配色を新規ターミナルにも適用する (kitty / VSCode 統合ターミナル)
       # (壁紙変更時は起動中の端末にしかエスケープシーケンスが送られないため、起動時に自前で流す)
-      if [[ -n $KITTY_WINDOW_ID && -f ~/.local/state/caelestia/sequences.txt ]]; then
+      if [[ ( -n $KITTY_WINDOW_ID || $TERM_PROGRAM == vscode ) && -f ~/.local/state/caelestia/sequences.txt ]]; then
         cat ~/.local/state/caelestia/sequences.txt
       fi
 

@@ -1,8 +1,30 @@
 { config, options, pkgs, ... }:
+let
+  # caelestia がカラースキームを適用する際 (壁紙変更含む) に SCHEME_MODE=dark/light が渡されるので、
+  # それに合わせて VS Code の settings.json の workbench.colorTheme を書き換える。
+  # ビルトインテーマ (拡張機能不要) を使い、値が変わらない場合は書き込まない (無駄な reload を避ける)
+  vscodeThemeSync = pkgs.writeShellScript "caelestia-vscode-theme-sync" ''
+    set -euo pipefail
+    settings="$HOME/.config/Code/User/settings.json"
+    [ -f "$settings" ] || exit 0
+
+    case "''${SCHEME_MODE:-dark}" in
+      light) theme="Default Light Modern" ;;
+      *) theme="Default Dark Modern" ;;
+    esac
+
+    current=$(${pkgs.jq}/bin/jq -r '."workbench.colorTheme" // empty' "$settings")
+    if [ "$current" != "$theme" ]; then
+      tmp=$(mktemp)
+      ${pkgs.jq}/bin/jq --arg theme "$theme" '.["workbench.colorTheme"] = $theme' "$settings" > "$tmp" && mv "$tmp" "$settings"
+    fi
+  '';
+in
 {
   programs.caelestia = {
     enable = true;
     cli.enable = true;
+    cli.settings.theme.postHook = "${vscodeThemeSync}";
     settings.paths.wallpaperDir = "${config.home.homeDirectory}/Pictures/wallpapers";
     settings.appearance.transparency.enabled = true;
     # 正規表現として扱われるのは ^...$ の形のエントリだけ (それ以外は id の完全一致)
@@ -22,12 +44,12 @@
     systemd.environment = [ "QT_QPA_PLATFORMTHEME=gtk3" ];
   };
 
-  # COSMIC セッションでは Caelestia (quickshell) を起動しない。
+  # COSMIC / niri セッションでは Caelestia (quickshell) を起動しない (niri では Noctalia を使う)。
   # XDG_CURRENT_DESKTOP は "pop:COSMIC" のようにコロン区切りなので ExecCondition で判定する
   # (終了コード 1 ならユニットは失敗扱いにならずスキップされる)
-  systemd.user.services.caelestia.Service.ExecCondition = pkgs.writeShellScript "not-cosmic" ''
+  systemd.user.services.caelestia.Service.ExecCondition = pkgs.writeShellScript "not-cosmic-or-niri" ''
     case ":$XDG_CURRENT_DESKTOP:" in
-      *:COSMIC:*) exit 1 ;;
+      *:COSMIC:*|*:niri:*) exit 1 ;;
     esac
   '';
 

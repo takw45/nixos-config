@@ -27,9 +27,10 @@
   };
 
   dconf.enable = true;
+  # color-scheme は Caelestia がスキーム適用のたびに dconf へ書き込むので、ここでは固定しない
+  # (固定すると rebuild のたびに現在のスキームと不整合な値に戻ってしまう)
   dconf.settings."org/gnome/desktop/interface" = {
     icon-theme = "Papirus-Dark";
-    color-scheme = "prefer-dark";
   };
 
   xdg.userDirs = {

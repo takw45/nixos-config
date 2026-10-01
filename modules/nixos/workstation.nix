@@ -157,6 +157,8 @@
 
     vivaldi
 
+    spotify
+
     android-studio
     android-tools
     # XDG_CURRENT_DESKTOP=Hyprland だと Electron がキーリングを判別できないので gnome-keyring (libsecret) を明示する

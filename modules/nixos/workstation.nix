@@ -15,6 +15,9 @@
 
   programs.hyprland.enable = true;
 
+  # niri (シェルは home-manager 側で Noctalia を起動する)
+  programs.niri.enable = true;
+
   # Hyprland には Secret Service 提供元が無いので gnome-keyring を使い、
   # greetd (cosmic-greeter) ログイン時のパスワードで自動解錠する
   services.gnome.gnome-keyring.enable = true;
@@ -118,6 +121,9 @@
     nix-direnv
 
     wezterm
+
+    # niri は X11 アプリ (Steam 等) の表示に PATH 上の xwayland-satellite を使う
+    xwayland-satellite
 
     papirus-icon-theme
     # fcitx5 (英字キーボード時) のトレイアイコン "input-keyboard-symbolic" は

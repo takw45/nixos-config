@@ -10,6 +10,7 @@
     ./hyprland.nix
     ./kitty.nix
     ./mpv.nix
+    ./niri.nix
     ./starship.nix
     ./thunar.nix
     ./wezterm.nix

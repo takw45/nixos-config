@@ -41,7 +41,6 @@
     type = "fcitx5";
     fcitx5.addons = with pkgs; [
       fcitx5-mozc
-      fcitx5-gtk
     ];
   };
 
@@ -144,7 +143,7 @@
           "vivaldi-stable",
           "com.system76.CosmicFiles",
           "code",
-          "kitty",
+          "org.wezfurlong.wezterm",
           "com.anthropic.Claude",
           "steam",
           "com.system76.CosmicSettings",

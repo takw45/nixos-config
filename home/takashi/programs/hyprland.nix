@@ -101,7 +101,7 @@ in
       windowrule = [ "idle_inhibit fullscreen, match:class .*" ];
 
       bind = [
-        "$mod, Return, exec, kitty"
+        "$mod, Return, exec, wezterm"
         "$mod, E, exec, thunar"
         "$mod, A, global, caelestia:launcher"
         "$mod, Q, killactive"

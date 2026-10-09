@@ -85,10 +85,10 @@ in
     # ドックと画面端の間に隙間を空ける
     "${cfg "com.system76.CosmicPanel.Dock"}/anchor_gap".text = "true";
 
-    # 標準ターミナルを kitty、ファイルマネージャを thunar に (Super+T / Super+Enter / Super+E が参照する)
+    # 標準ターミナルを wezterm、ファイルマネージャを thunar に (Super+T / Super+Enter / Super+E が参照する)
     "${cfg "com.system76.CosmicSettings.Shortcuts"}/system_actions".text = ''
       {
-          Terminal: "kitty",
+          Terminal: "wezterm",
           FileBrowser: "thunar",
       }
     '';

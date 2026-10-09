@@ -5,7 +5,7 @@
     EDITOR = "nvim";
     VISUAL = "nvim";
     PAGER = "bat";
-    TERMINAL = "kitty";
+    TERMINAL = "wezterm";
     FZF_DEFAULT_OPTS = "--reverse --no-sort --no-hscroll --preview-window=down";
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
   };
@@ -21,8 +21,8 @@
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      "x-scheme-handler/terminal" = "kitty.desktop";
-      "application/x-terminal-emulator" = "kitty.desktop";
+      "x-scheme-handler/terminal" = "org.wezfurlong.wezterm.desktop";
+      "application/x-terminal-emulator" = "org.wezfurlong.wezterm.desktop";
     };
   };
 

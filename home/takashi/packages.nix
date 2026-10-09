@@ -33,5 +33,6 @@
     unzip
     p7zip
     unrar
+    zed-editor
   ];
 }

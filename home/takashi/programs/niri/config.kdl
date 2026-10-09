@@ -258,7 +258,8 @@ layout {
 // See the binds section below for more spawn examples.
 
 // バー等は Noctalia (systemd ユーザーサービス noctalia-shell.service) が担当する
-spawn-at-startup "fcitx5" "-d" "--replace"
+// fcitx5 は XDG autostart (org.fcitx.Fcitx5.desktop) で起動するので、ここでは起動しない
+// (複数起動すると D-Bus 名を取れないインスタンスが残り、Mozc に切り替えられなくなる)
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

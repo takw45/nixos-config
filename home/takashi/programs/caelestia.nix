@@ -28,8 +28,8 @@ in
     settings.paths.wallpaperDir = "${config.home.homeDirectory}/Pictures/wallpapers";
     settings.appearance.transparency.enabled = true;
     # 正規表現として扱われるのは ^...$ の形のエントリだけ (それ以外は id の完全一致)
-    # Hyprland (Caelestia) のランチャーには COSMIC のアプリを出さない (COSMIC セッションでは Caelestia が起動しないので影響しない)
-    settings.launcher.hiddenApps = [ "^com\\.system76\\.Cosmic.*$" ];
+    # Hyprlandのランチャーには表示したくないアプリがある場合は下記で抑制する
+    # settings.launcher.hiddenApps = [ "^.niri.*$" ];
     # ダッシュボード (メディア) と電源メニューの GIF アニメーションを無効化 (空パスで非表示)
     settings.paths.mediaGif = "";
     settings.paths.sessionGif = "";
@@ -44,12 +44,12 @@ in
     systemd.environment = [ "QT_QPA_PLATFORMTHEME=gtk3" ];
   };
 
-  # COSMIC / niri セッションでは Caelestia (quickshell) を起動しない (niri では Noctalia を使う)。
-  # XDG_CURRENT_DESKTOP は "pop:COSMIC" のようにコロン区切りなので ExecCondition で判定する
+  # niri セッションでは Caelestia (quickshell) を起動しない (niri では Noctalia を使う)。
+  # XDG_CURRENT_DESKTOP は "pop:niri" のようにコロン区切りなので ExecCondition で判定する
   # (終了コード 1 ならユニットは失敗扱いにならずスキップされる)
-  systemd.user.services.caelestia.Service.ExecCondition = pkgs.writeShellScript "not-cosmic-or-niri" ''
+  systemd.user.services.caelestia.Service.ExecCondition = pkgs.writeShellScript "not-niri" ''
     case ":$XDG_CURRENT_DESKTOP:" in
-      *:COSMIC:*|*:niri:*) exit 1 ;;
+      *:niri:*) exit 1 ;;
     esac
   '';
 

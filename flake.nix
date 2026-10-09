@@ -1,5 +1,5 @@
 {
-  description = "NixOS (COSMIC + home-manager)";
+  description = "NixOS";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -17,15 +17,21 @@
 
     # Claude Desktop (公式 Windows 版を Linux 向けに再パッケージ。aaddrick/claude-desktop-debian)。独自の nixpkgs を使うため follows しない
     claude-desktop.url = "github:aaddrick/claude-desktop-debian";
+
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, disko, home-manager, caelestia-shell, claude-desktop, ... }:
+  outputs = { self, nixpkgs, disko, home-manager, caelestia-shell, claude-desktop, noctalia-greeter, ... }@inputs:
     let
       system = "x86_64-linux";
 
       # laptop / vm 共通（common + workstation + home-manager）
       mkHost = { modules ? [ ] }: nixpkgs.lib.nixosSystem {
         inherit system;
+        specialArgs = { inherit inputs; };
         modules = [
           ./modules/nixos/common.nix
           ./modules/nixos/workstation.nix
@@ -50,9 +56,9 @@
         modules = [
           disko.nixosModules.disko
           ./hosts/laptop/disk-config.nix
-          ./modules/nixos/common.nix
           ./hosts/laptop/hardware-configuration.nix
           ./hosts/laptop/installer.nix
+          ./modules/nixos/common.nix
         ];
       };
 
@@ -62,6 +68,7 @@
           ./hosts/laptop/disk-config.nix
           ./hosts/laptop/default.nix
           ./hosts/laptop/hardware-configuration.nix
+          ./modules/nixos
         ];
       };
 
@@ -69,6 +76,7 @@
         modules = [
           ./hosts/vm/default.nix
           ./hosts/vm/hardware-configuration.nix
+          ./modules/nixos
         ];
       };
     };

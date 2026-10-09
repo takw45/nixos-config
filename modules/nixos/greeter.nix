@@ -10,6 +10,15 @@
         size = 24;
         path = pkgs.bibata-cursors;
       };
+      appearance = {
+        # ビルトインの Catppuccin の dark は Mocha の配色
+        scheme = "Catppuccin";
+        theme_mode = "dark";
+        wallpaper = {
+          path = "${../../assets/wallpapers/wallpaper.jpg}";
+          fill_mode = "crop";
+        };
+      };
     };
   };
 }

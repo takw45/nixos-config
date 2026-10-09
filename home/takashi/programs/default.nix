@@ -11,6 +11,7 @@
     ./kitty.nix
     ./mpv.nix
     ./niri.nix
+    ./ssh.nix
     ./starship.nix
     ./thunar.nix
     ./wezterm.nix

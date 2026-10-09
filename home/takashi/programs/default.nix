@@ -15,7 +15,7 @@
     ./ssh.nix
     ./starship.nix
     ./thunar.nix
-    ./wezterm.nix
+    ./wezterm
     ./yazi.nix
     ./zellij.nix
     ./zsh.nix

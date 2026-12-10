@@ -36,6 +36,9 @@
 
   services.power-profiles-daemon.enable = true;
 
+  # バッテリー情報は UPower (D-Bus) 経由で取得する。Noctalia のバッテリー Widget もこれを参照する
+  services.upower.enable = true;
+
   # 例：AMD GPU向けは通常自動。必要になったらここに追加。
   # services.xserver.videoDrivers = [ "amdgpu" ];
 

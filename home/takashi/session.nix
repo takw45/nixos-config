@@ -6,6 +6,7 @@
     VISUAL = "nvim";
     PAGER = "bat";
     TERMINAL = "wezterm";
+    BROWSER = "Ladybird";
     FZF_DEFAULT_OPTS = "--reverse --no-sort --no-hscroll --preview-window=down";
     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
   };
@@ -23,6 +24,13 @@
     defaultApplications = {
       "x-scheme-handler/terminal" = "org.wezfurlong.wezterm.desktop";
       "application/x-terminal-emulator" = "org.wezfurlong.wezterm.desktop";
+
+      "text/html" = "org.ladybird.Ladybird.desktop";
+      "application/xhtml+xml" = "org.ladybird.Ladybird.desktop";
+      "x-scheme-handler/http" = "org.ladybird.Ladybird.desktop";
+      "x-scheme-handler/https" = "org.ladybird.Ladybird.desktop";
+
+      "x-scheme-handler/mailto" = "io.github.c9dev.PenguinMail.desktop";
     };
   };
 

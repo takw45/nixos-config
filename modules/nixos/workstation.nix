@@ -60,6 +60,8 @@
   xdg.portal.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
+  programs.ladybird.enable = true;
+
   programs.steam.enable = true;
   programs.gamemode.enable = true;
 
@@ -93,6 +95,7 @@
     glib
     gsettings-desktop-schemas
 
+    # 既定のブラウザは Ladybird (home/takashi/session.nix)。開発途中なので Vivaldi を予備に残す
     vivaldi
 
     spotify

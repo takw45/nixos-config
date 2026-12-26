@@ -22,6 +22,12 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Penguin Mail (nixpkgs に無いので公式 flake を使う)。リリースタグで固定しているので、更新時はタグを書き換える
+    penguin-mail = {
+      url = "github:c9dev/penguin-mail/v1.1.4";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, disko, home-manager, claude-desktop, noctalia-greeter, ... }@inputs:
@@ -38,6 +44,8 @@
 
           # MCP サーバー (npx / uv / docker) を使えるよう FHS 版を導入
           { environment.systemPackages = [ claude-desktop.packages.${system}.claude-desktop-fhs ]; }
+
+          { environment.systemPackages = [ inputs.penguin-mail.packages.${system}.penguin-mail ]; }
 
           home-manager.nixosModules.home-manager
           {

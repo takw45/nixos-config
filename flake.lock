@@ -145,13 +145,35 @@
         "type": "github"
       }
     },
+    "penguin-mail": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798148865,
+        "narHash": "sha256-f9hA6EvU6enwf6/PCJ96LNCUHw9kLv6t/eNaTaB7V9g=",
+        "owner": "c9dev",
+        "repo": "penguin-mail",
+        "rev": "3a37ae609d2971c1124b164960569fab9a1c0907",
+        "type": "github"
+      },
+      "original": {
+        "owner": "c9dev",
+        "ref": "v1.1.4",
+        "repo": "penguin-mail",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "claude-desktop": "claude-desktop",
         "disko": "disko",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
-        "noctalia-greeter": "noctalia-greeter"
+        "noctalia-greeter": "noctalia-greeter",
+        "penguin-mail": "penguin-mail"
       }
     }
   },

@@ -9,11 +9,10 @@
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "udev.log_level=3"
-      "systemd.show_status=auto" 
+      "systemd.show_status=auto"
     ];
     # Hide the OS choice for bootloaders.
     # It's still possible to open the bootloader list by pressing any key
@@ -21,9 +20,7 @@
     loader.timeout = 0;
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
-    loader.efi.efiSysMountPoint = "/boot"; 
-
-    initrd.systemd.enable = true;
+    loader.efi.efiSysMountPoint = "/boot";
   };
 
   # Flakes / nix-command
@@ -48,5 +45,5 @@
   networking.networkmanager.enable = true;
 
   # NixOSの互換性バージョン（インストール時に合わせる）
-  system.stateVersion = "26.04";
+  system.stateVersion = "26.11";
 }

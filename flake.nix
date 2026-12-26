@@ -2,18 +2,18 @@
   description = "NixOS";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # 独自の nixpkgs(unstable) / quickshell を使うため follows しない
-    caelestia-shell.url = "github:caelestia-dots/shell";
+    #caelestia-shell.url = "github:caelestia-dots/shell";
 
     # Claude Desktop (公式 Windows 版を Linux 向けに再パッケージ。aaddrick/claude-desktop-debian)。独自の nixpkgs を使うため follows しない
     claude-desktop.url = "github:aaddrick/claude-desktop-debian";
@@ -24,7 +24,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, disko, home-manager, caelestia-shell, claude-desktop, noctalia-greeter, ... }@inputs:
+  outputs = { self, nixpkgs, disko, home-manager, claude-desktop, noctalia-greeter, ... }@inputs:
     let
       system = "x86_64-linux";
 
@@ -44,7 +44,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
-            home-manager.sharedModules = [ caelestia-shell.homeManagerModules.default ];
+            #home-manager.sharedModules = [ caelestia-shell.homeManagerModules.default ];
             home-manager.users.takashi = import ./home/takashi;
           }
         ] ++ modules;

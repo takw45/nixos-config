@@ -11,5 +11,5 @@
   home.homeDirectory = "/home/takashi";
 
   # home-manager の世代管理用
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 }

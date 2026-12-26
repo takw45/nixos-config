@@ -2,7 +2,7 @@
 {
   imports = [
     ./alacritty.nix
-    ./caelestia.nix
+#    ./caelestia.nix
     ./cli-tools.nix
     ./dircolors.nix
     ./direnv.nix

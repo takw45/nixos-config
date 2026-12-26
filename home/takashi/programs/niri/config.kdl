@@ -257,14 +257,14 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// バー等は Noctalia (systemd ユーザーサービス noctalia-shell.service) が担当する
+// バー等は Noctalia (systemd ユーザーサービス noctalia.service) が担当する
 // fcitx5 は XDG autostart (org.fcitx.Fcitx5.desktop) で起動するので、ここでは起動しない
 // (複数起動すると D-Bus 名を取れないインスタンスが残り、Mozc に切り替えられなくなる)
 
-// Noctalia は niri 起動時に明示的に開始する。noctalia-shell.service の WantedBy=graphical-session.target だけでは、
+// Noctalia は niri 起動時に明示的に開始する。noctalia.service の WantedBy=graphical-session.target だけでは、
 // niri より先に graphical-session.target に到達した場合 (XDG_CURRENT_DESKTOP が未設定のまま ExecCondition で
 // スキップされる) に niri 起動後も再トリガーされないため。
-spawn-at-startup "systemctl" "--user" "start" "noctalia-shell.service"
+spawn-at-startup "systemctl" "--user" "start" "noctalia.service"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -375,7 +375,7 @@ binds {
     // "-l 1.0" limits the volume to 100%.
     // 音量・輝度は Noctalia の IPC 経由で変更する (OSD が出る)
     XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "mgs" "volume-down"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
     XF86AudioMute        allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
     XF86AudioMicMute     allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
 

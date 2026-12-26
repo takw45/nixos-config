@@ -1,4 +1,15 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
+let
+  # Zed の統合ターミナルでは Zed、それ以外 (VS Code の統合ターミナルや WezTerm など) では VS Code を開く
+  # TERM_PROGRAM は各ターミナルが起動時に上書きするので、Zed から VS Code を起動した場合 (逆も) でも誤判定しない
+  # (ZED_TERM は VS Code 側に引き継がれて残るため、判定には使わない)
+  gitEditor = pkgs.writeShellScript "git-editor" ''
+    case "$TERM_PROGRAM" in
+      zed) exec ${lib.getExe' pkgs.zed-editor "zeditor"} --wait "$@" ;;
+      *) exec code --wait "$@" ;;
+    esac
+  '';
+in
 {
   programs.git = {
     enable = true;
@@ -12,7 +23,7 @@
         name = "takashi";
         email = "3017297+takw45@users.noreply.github.com";
       };
-      core.editor = "code --wait";
+      core.editor = "${gitEditor}";
       init.defaultBranch = "main";
       pull.rebase = false;
       gpg.format = "ssh";

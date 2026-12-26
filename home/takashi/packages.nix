@@ -3,6 +3,7 @@
   # zellij / yazi は programs.* 側で導入
   home.packages = with pkgs; [
     obsidian
+    wpsoffice
     celluloid
     kdePackages.gwenview
     gimp

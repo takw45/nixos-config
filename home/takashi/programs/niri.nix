@@ -1,9 +1,7 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   # niri 本体は NixOS 側 (programs.niri) のものを使い、ここでは設定ファイルだけ置く
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
-
-  home.packages = [ pkgs.noctalia ];
 
   # Noctalia は niri セッションでのみ起動する。
   # niri --session は XDG_CURRENT_DESKTOP=niri を systemd に import してから graphical-session.target に入るので
@@ -21,7 +19,7 @@
         esac
         exit 1
       '';
-      ExecStart = "${pkgs.noctalia}/bin/noctalia";
+      ExecStart = "${config.programs.noctalia.package}/bin/noctalia";
       Restart = "on-failure";
       # Qt に GTK の設定 (icon-theme) を参照させる (Caelestia と同じ理由)
       Environment = [ "QT_QPA_PLATFORMTHEME=gtk3" ];

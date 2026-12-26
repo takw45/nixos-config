@@ -11,6 +11,7 @@
     ./hyprland.nix
     ./mpv.nix
     ./niri.nix
+    ./noctalia.nix
     ./ssh.nix
     ./starship.nix
     ./thunar.nix
